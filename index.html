@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Capital Quiz</title>
+    <style>
+        /* CSS: Making it look clean and modern */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        h1 { color: #1a73e8; margin-bottom: 0.5rem; }
+        #question { font-size: 1.2rem; margin: 20px 0; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #1557b0; }
+        #feedback {
+            margin-top: 20px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+        .correct { color: #28a745; }
+        .incorrect { color: #dc3545; }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Capital Quiz</h1>
+        <p id="score">Score: 0</p>
+        <div id="question">Loading...</div>
+        <input type="text" id="answer-input" placeholder="Type the capital here..." autocomplete="off">
+        <br>
+        <button onclick="checkAnswer()">Submit Answer</button>
+        <div id="feedback"></div>
+    </div>
+
+    <script>
+        // JavaScript: The Brains
+        const quizData = [
+            { country: "France", capital: "Paris" },
+            { country: "Japan", capital: "Tokyo" },
+            { country: "Brazil", capital: "Brasilia" },
+            { country: "Australia", capital: "Canberra" },
+            { country: "Canada", capital: "Ottawa" },
+            { country: "Egypt", capital: "Cairo" },
+            { country: "Germany", capital: "Berlin" },
+            { country: "Thailand", capital: "Bangkok" }
+        ];
+
+        let currentQuestion = {};
+        let score = 0;
+
+        function nextQuestion() {
+            // Reset UI
+            document.getElementById('feedback').innerText = "";
+            document.getElementById('answer-input').value = "";
+            
+            // Pick a random country
+            const randomIndex = Math.floor(Math.random() * quizData.length);
+            currentQuestion = quizData[randomIndex];
+            
+            // Display question
+            document.getElementById('question').innerText = `What is the capital of ${currentQuestion.country}?`;
+        }
+
+        function checkAnswer() {
+            const userInput = document.getElementById('answer-input').value.trim();
+            const feedbackElement = document.getElementById('feedback');
+
+            if (userInput.toLowerCase() === currentQuestion.capital.toLowerCase()) {
+                feedbackElement.innerText = "Correct! 🎉";
+                feedbackElement.className = "correct";
+                score++;
+                document.getElementById('score').innerText = `Score: ${score}`;
+                // Wait 1.5 seconds then load next question
+                setTimeout(nextQuestion, 1500);
+            } else {
+                feedbackElement.innerText = `Oops! The answer was ${currentQuestion.capital}.`;
+                feedbackElement.className = "incorrect";
+                // Wait 2 seconds then load next question
+                setTimeout(nextQuestion, 2000);
+            }
+        }
+
+        // Allow pressing "Enter" to submit
+        document.getElementById('answer-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+
+        // Start the game
+        nextQuestion();
+    </script>
+</body>
+</html>
